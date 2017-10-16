@@ -20,3 +20,25 @@ $ gcloud docker -- push gcr.io/raspagem-demo/raspagem-demo:v1
 $ docker run --rm -p 8080:8000 gcr.io/raspagem-demo/raspagem-demo:v1
 ```
 Neste caso, a porta do container (8000) foi mapeada para a porta 8080 do host. Desta forma, é possível acessar a aplicação utilizando o endereço http://localhost:8080.
+
+Criação de um cluster para executar a imagem:
+```
+$ gcloud container clusters create raspagem-cluster --num-nodes=3
+```
+
+Deploy da aplicação na porta 8000 através da criação de um deployment (chamado aqui de _raspagem-demo-web_) no cluster recém-criado:
+```
+$ kubectl run raspagem-demo-web --image=gcr.io/raspagem-demo/raspagem-demo:v1 --port 8000
+```
+
+Para ver o Pod criado pelo deployment:
+```
+$ kubectl get pods
+NAME                                 READY     STATUS    RESTARTS   AGE
+raspagem-demo-web-2741713721-gpdcv   1/1       Running   0          9m
+```
+
+Por padrão, o container executado no Google Container Engine não pode ser acessado através da internet, pois ele ainda não possui um IP externo. Para expor a aplicação na internet, execute:
+```
+$ kubectl expose deployment raspagem-demo-web --type=LoadBalancer --port 80 --target-port 8000
+```
