@@ -84,3 +84,5 @@ $ gcloud compute forwarding-rules list
 ```
 $ gcloud container clusters delete raspagem-cluster
 ```
+
+_Estas instruções são disponibilizadas pelo Google no tutorial [hello app](https://cloud.google.com/container-engine/docs/tutorials/hello-app)._
