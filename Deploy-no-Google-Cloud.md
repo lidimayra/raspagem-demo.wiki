@@ -17,6 +17,6 @@ $ gcloud docker -- push gcr.io/raspagem-demo/raspagem-demo:v1
 
 É possível testar a execução da imagem, rodando o container localmente:
 ```
-$ docker run --rm -p 8080:8000 gcr.io/${PROJECT_ID}/hello-app:v1
+$ docker run --rm -p 8080:8000 gcr.io/raspagem-demo/raspagem-demo:v1
 ```
 Neste caso, a porta do container (8000) foi mapeada para a porta 8080 do host. Desta forma, é possível acessar a aplicação utilizando o endereço http://localhost:8080.
