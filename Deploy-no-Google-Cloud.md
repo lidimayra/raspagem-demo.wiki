@@ -42,3 +42,45 @@ Por padrão, o container executado no Google Container Engine não pode ser aces
 ```
 $ kubectl expose deployment raspagem-demo-web --type=LoadBalancer --port 80 --target-port 8000
 ```
+
+Para verificar o IP externo da aplicação, execute:
+```
+$ kubectl get service
+```
+
+Copie o endereço IP e cole na barra do navegador para conferir a aplicação disponível.
+
+Para realizar o deploy de uma versão atualizada da aplicação:
+- Construa a imagem para a versão atualizada:
+```
+$ docker build -t gcr.io/raspagem-demo/raspagem-demo:v2 .
+```
+
+- Faça o push para o Google Container Registry:
+```
+gcloud docker -- push gcr.io/raspagem-demo/raspagem-demo:v2
+```
+
+- Atualize a implantação atual:
+
+```
+$ kubectl set image deployment/raspagem-demo-web raspagem-demo-web=gcr.io/raspagem-demo/raspagem-demo:v2
+```
+
+Accesse a página utilizando o IP externo para verificar as alterações.
+
+Para remover o serviço e o cluster criado:
+- Faça a remoção do serviço
+```
+$ kubectl delete service hello-web
+```
+
+- Aguarde até que o Load Balancer seja removido. Confira em:
+```
+$ gcloud compute forwarding-rules list
+```
+
+- Faça a remoção do cluster
+```
+$ gcloud container clusters delete raspagem-cluster
+```
